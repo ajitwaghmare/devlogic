@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# If the requested file or directory exists in public/, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirect all requests to the public directory
+RewriteRule ^(.*)$ public/$1 [L]
